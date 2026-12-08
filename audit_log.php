@@ -42,6 +42,11 @@ $logs = $stmt->get_result();
 <div class="container">
     <h1 class="page-title">Audit Log</h1>
 
+    <?php $active_alerts = $conn->query("SELECT COUNT(*) AS n FROM intrusion_alerts WHERE status = 'Active'")->fetch_assoc()['n']; ?>
+    <a href="intrusion_alerts.php" class="alert-link <?= $active_alerts ? 'alert-error' : '' ?>">
+        Intrusion alerts: <?= intval($active_alerts) ?> active. View &rarr;
+    </a>
+
     <!-- Filter Pills matching Figma -->
     <div class="filter-pills">
         <a href="audit_log.php?filter=All" class="pill <?= $filter == 'All' ? 'active' : '' ?>">All</a>
@@ -49,6 +54,7 @@ $logs = $stmt->get_result();
         <a href="audit_log.php?filter=Booking" class="pill <?= $filter == 'Booking' ? 'active' : '' ?>">Bookings</a>
         <a href="audit_log.php?filter=Edit" class="pill <?= $filter == 'Edit' ? 'active' : '' ?>">Edits</a>
         <a href="audit_log.php?filter=Delete" class="pill <?= $filter == 'Delete' ? 'active' : '' ?>">Deletes</a>
+        <a href="audit_log.php?filter=Security" class="pill <?= $filter == 'Security' ? 'active' : '' ?>">Security</a>
     </div>
 
     <div class="card">
