@@ -8,7 +8,7 @@ We built the security foundation first using a pure **PHP + MySQL (Laragon)** st
 - [x] **Feature 2 - Password Rules & Lockout:** Enforces 12+ characters, uppercase, lowercase, number, and symbol rules; locks accounts for 15 minutes after 3 failed login attempts.
 - [x] **Feature 3 - Role-Based Access Control (RBAC):** Separates `Admin`, `Staff`, and `Player` access levels via PHP sessions (`$_SESSION['role']`).
 - [x] **Feature 4 - Audit Log:** Logs all logins, registrations, lockouts, and actions with timestamps and `SUCCESS`/`FAILED` badges (Admin-only view).
-- [WIP] **Court Reservation Module:** Currently a placeholder (`index.php`) need a functioning reservation and monitoring system. 
+- [x] **Court Reservation Module:** Has a functioning reservation and monitoring system. 
 
 ---
 
