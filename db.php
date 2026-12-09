@@ -3,7 +3,7 @@ session_start();
 
 $host = "localhost";
 $user = "root";
-$pass = "1234";
+$pass = "";
 $db   = "dinklage_db";
 
 $conn = new mysqli($host, $user, $pass, $db);
@@ -13,7 +13,8 @@ if ($conn->connect_error) {
 }
 
 // Function to record every login, add, edit, or delete in audit_logs
-function saveAuditLog($conn, $email, $action, $category, $result) {
+function saveAuditLog($conn, $email, $action, $category, $result)
+{
     $stmt = $conn->prepare("INSERT INTO audit_logs (user_email, action, category, result) VALUES (?, ?, ?, ?)");
     $stmt->bind_param("ssss", $email, $action, $category, $result);
     $stmt->execute();
@@ -31,7 +32,8 @@ function saveAuditLog($conn, $email, $action, $category, $result) {
 }
 
 // Feature 5: raise an alert after 3 or more failed logins on one email within 15 minutes
-function checkIntrusion($conn, $target) {
+function checkIntrusion($conn, $target)
+{
     $q = $conn->prepare("SELECT COUNT(*) AS total, MIN(created_at) AS first_at FROM audit_logs
                          WHERE category = 'Login' AND result = 'FAILED'
                          AND (user_email = ? OR action = CONCAT('Failed Log in for ', ?))
@@ -63,4 +65,3 @@ function checkIntrusion($conn, $target) {
         $i->execute();
     }
 }
-?>

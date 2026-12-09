@@ -223,3 +223,29 @@ td {
     font-size: 11px;
     font-weight: 700;
 }
+
+.inline-form {
+  display: flex;
+  align-items: stretch; /* Forces both elements to be the exact same height */
+  gap: 8px;             /* Space between the select and button */
+}
+
+.custom-select,
+.custom-btn {
+  padding: 10px 14px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  width: 250px;
+}
+
+.custom-btn {
+  background-color: #2563eb;
+  color: white;
+  border-color: #2563eb;
+  cursor: pointer;
+}
+
+.custom-btn:hover {
+  background-color: #1d4ed8;
+}
