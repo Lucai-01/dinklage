@@ -74,6 +74,49 @@ body {
     background-color: #194d31;
 }
 
+.btn-outline {
+    background-color: #ffffff;
+    color: #113622;
+    border: 1px solid #113622;
+    padding: 6px 14px;
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-outline:hover {
+    background-color: #113622;
+    color: #ffffff;
+}
+
+.btn-danger {
+    background-color: #b91c1c;
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-danger:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.btn-ghost {
+    background-color: #ffffff;
+    color: #374151;
+    border: 1px solid #9ca3af;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
 /* Page Layout & Cards */
 .container {
     max-width: 1100px;
@@ -85,6 +128,13 @@ h1.page-title {
     font-size: 28px;
     font-weight: 700;
     margin-bottom: 24px;
+    color: #113622;
+}
+
+h2.section-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 32px 0 16px;
     color: #113622;
 }
 
@@ -140,6 +190,15 @@ h1.page-title {
     font-size: 14px;
 }
 
+.alert-link {
+    display: inline-block;
+    margin-bottom: 18px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #113622;
+    text-decoration: none;
+}
+
 .lockout-card {
     border: 1px solid #b91c1c;
     border-radius: 14px;
@@ -165,11 +224,12 @@ h1.page-title {
     margin: 18px 0;
 }
 
-/* Audit Log Table & Badges */
+/* Audit Log & Bookings Tables */
 .filter-pills {
     display: flex;
     gap: 10px;
     margin-bottom: 20px;
+    flex-wrap: wrap;
 }
 
 .pill {
@@ -202,8 +262,13 @@ th {
 }
 
 td {
-    padding: 14px 0;
+    padding: 14px 8px 14px 0;
     font-size: 14px;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.table-card {
+    overflow-x: auto;
 }
 
 .badge-success {
@@ -222,4 +287,362 @@ td {
     border-radius: 12px;
     font-size: 11px;
     font-weight: 700;
+}
+
+.court-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.court-status:last-child {
+    border-bottom: none;
+}
+
+/* BOOK A COURT PAGE (index.php — Figma Layout) */
+.booking {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 36px;
+    align-items: start;
+}
+
+.booking-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #113622;
+    margin-bottom: 18px;
+}
+
+.date-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.date-card {
+    width: 68px;
+    padding: 10px 8px;
+    border: 1px solid #9ca3af;
+    border-radius: 12px;
+    text-align: center;
+    text-decoration: none;
+    color: #113622;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 13px;
+    font-weight: 600;
+    background-color: #ffffff;
+}
+
+.date-card span:nth-child(2) {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.date-card.active {
+    background-color: #113622;
+    color: #ffffff;
+    border: 2px solid #c4e812;
+}
+
+.hours-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #113622;
+    margin-bottom: 12px;
+}
+
+.hour-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    margin-bottom: 26px;
+}
+
+.hour-chip {
+    padding: 9px 6px;
+    border: 1px solid #6b7280;
+    border-radius: 10px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    color: #113622;
+    background-color: #ffffff;
+}
+
+.hour-chip.active {
+    background-color: #c4e812;
+    border-color: #113622;
+    color: #113622;
+}
+
+.hour-chip.disabled {
+    background-color: #f3f4f6;
+    border-color: #d1d5db;
+    color: #9ca3af;
+    cursor: not-allowed;
+}
+
+/* Dark Green Open Courts Container */
+.courts-panel {
+    background-color: #113622;
+    border-radius: 18px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.tag {
+    display: inline-block;
+    align-self: flex-start;
+    background-color: #c4e812;
+    color: #113622;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 12px;
+}
+
+.tag.small {
+    font-size: 11px;
+    padding: 2px 9px;
+    margin-left: 6px;
+    font-style: normal;
+}
+
+.panel-note {
+    color: #d1fae5;
+    font-size: 14px;
+    padding: 12px 4px;
+}
+
+.court-card {
+    background-color: #ffffff;
+    color: #113622;
+    border-radius: 12px;
+    padding: 16px 20px;
+    text-decoration: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    line-height: 1.5;
+    border: 2px solid transparent;
+}
+
+.court-card.active {
+    background-color: #113622;
+    color: #ffffff;
+    border: 2px solid #c4e812;
+}
+
+.court-card b {
+    font-size: 15px;
+}
+
+/* Right Column: Reservation Summary Card */
+.summary {
+    border: 1px solid #6b7280;
+    border-radius: 18px;
+    padding: 22px;
+    background-color: #ffffff;
+}
+
+.summary h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.court-art {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-bottom: 18px;
+}
+
+.summary .muted {
+    font-size: 14px;
+    color: #6b7280;
+    line-height: 1.5;
+}
+
+.summary dl {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    row-gap: 10px;
+    font-size: 13px;
+    padding-bottom: 14px;
+    border-bottom: 1px dashed #9ca3af;
+    margin-bottom: 14px;
+}
+
+.summary dt {
+    color: #4b5563;
+}
+
+.summary dd {
+    text-align: right;
+    font-weight: 600;
+    color: #113622;
+}
+
+.time-pick {
+    display: inline-block;
+    padding: 2px 8px;
+    border: 1px solid #9ca3af;
+    border-radius: 8px;
+    font-size: 11px;
+    text-decoration: none;
+    color: #113622;
+    margin-left: 4px;
+    margin-bottom: 4px;
+}
+
+.time-pick.active {
+    background-color: #c4e812;
+    border-color: #113622;
+}
+
+.summary .total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 15px;
+    margin-bottom: 16px;
+}
+
+.summary .total strong {
+    font-size: 17px;
+}
+
+.btn-confirm {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background-color: #c4e812;
+    color: #113622;
+    border: 1px solid #113622;
+    padding: 12px 18px;
+    border-radius: 24px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-confirm:hover {
+    background-color: #b5d90f;
+}
+
+/* INTRUSION ALERTS PAGE (intrusion_alerts.php) */
+.intrusion {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 24px;
+}
+
+.intrusion h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.breakin {
+    background-color: #fde8e8;
+    border: 1px solid #b91c1c;
+    color: #9b1c1c;
+    padding: 18px 22px;
+    border-radius: 14px;
+    margin-bottom: 24px;
+}
+
+.breakin h2 {
+    font-size: 18px;
+    margin-bottom: 4px;
+}
+
+.intrusion-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 24px;
+}
+
+.intrusion-card {
+    border: 1px solid #d1d5db;
+    border-radius: 14px;
+    padding: 24px;
+    background-color: #ffffff;
+}
+
+.intrusion-card h2 {
+    font-size: 18px;
+    margin-bottom: 16px;
+}
+
+.intrusion-card dl {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    row-gap: 10px;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.intrusion-card dt {
+    color: #6b7280;
+}
+
+.intrusion-card dd {
+    font-weight: 600;
+}
+
+.intrusion-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.alert-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.alert-list a {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 14px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #113622;
+}
+
+.alert-list a:hover {
+    background-color: #f9fafb;
+    border-color: #113622;
+}
+
+.alert-list small {
+    color: #6b7280;
+    font-size: 12px;
+}
+
+@media (max-width: 860px) {
+    .booking, .intrusion-grid {
+        grid-template-columns: 1fr;
+    }
+    .hour-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
 }
