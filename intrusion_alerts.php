@@ -1,5 +1,5 @@
 <?php
-include 'db.php';
+include 'booking_lib.php';
 
 // RBAC Check: Only Admin can access this page!
 if (!isset($_SESSION['role']) || $_SESSION['role'] != 'Admin') {
@@ -92,18 +92,11 @@ function when($d) { return date("M j, H:i", strtotime($d)); }
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Dinklage - Intrusion Alert</title>
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="<?= css() ?>">
 </head>
 <body>
 
-<nav class="navbar">
-    <a href="index.php" class="brand">Dinklage</a>
-    <div class="nav-links">
-        <a href="audit_log.php" class="active">Audit log</a>
-        <a href="#" onclick="alert('Backups module Soon!')">Backups</a>
-        <a href="logout.php" class="btn-lime" title="Logout">Admin <?= htmlspecialchars($_SESSION['full_name']) ?></a>
-    </div>
-</nav>
+<?php navbar(''); ?>
 
 <main class="intrusion">
     <h1>Intrusion alert</h1>

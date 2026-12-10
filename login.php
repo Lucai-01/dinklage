@@ -39,6 +39,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $reset->bind_param("i", $user['id']);
                 $reset->execute();
 
+                session_regenerate_id(true);
+
                 // Save user session for RBAC
                 $_SESSION['user_id']   = $user['id'];
                 $_SESSION['full_name'] = $user['full_name'];
@@ -86,7 +88,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <head>
     <meta charset="UTF-8">
     <title>Dinklage - Secure Login</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="<?= css() ?>">
 </head>
 <body>
 

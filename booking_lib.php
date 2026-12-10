@@ -56,7 +56,7 @@ function navbar($active) {
         <div class="nav-links">
             <a href="index.php" class="<?= $active == 'book' ? 'active' : '' ?>">Book a court</a>
             <a href="my_bookings.php" class="<?= $active == 'mine' ? 'active' : '' ?>">My bookings</a>
-            <?php if ($role == 'Admin'): ?><a href="audit_log.php">Audit log</a><?php endif; ?>
+            <?php if ($role == 'Admin'): ?><a href="audit_log.php" class="<?= $active == 'audit' ? 'active' : '' ?>">Audit log</a><?php endif; ?>
             <?php if ($role): ?>
                 <a href="logout.php" class="btn-lime"><?= e($role) ?>: <?= e($_SESSION['full_name']) ?> (Logout)</a>
             <?php else: ?>
@@ -65,3 +65,10 @@ function navbar($active) {
         </div>
     </nav>
 <?php }
+
+// HMAC-SHA256 code: changes if any booking detail changes
+function bookingCode($r) {
+    $data = implode('|', [$r['id'], $r['user_id'], $r['court_id'], $r['booking_date'], $r['time_slot']]);
+    $hash = hash_hmac('sha256', $data, encryptionKey());
+    return $r['id'] . '-' . strtoupper(substr($hash, 0, 8));
+}
