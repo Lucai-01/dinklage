@@ -8,7 +8,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $full_name = trim($_POST['full_name']);
     $email     = trim($_POST['email']);
     $password  = $_POST['password'];
-    $role_id   = intval($_POST['role_id']); // 1 = Admin, 2 = Staff, 3 = Player
+    $role_id   = 3; // public sign-ups are always Player
 
     // 1. Check empty fields
     if ($full_name == "" || $email == "" || $password == "") {
@@ -61,7 +61,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <head>
     <meta charset="UTF-8">
     <title>Dinklage - Create Account</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="<?= css() ?>">
 </head>
 <body>
 
@@ -96,15 +96,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <div class="form-group">
                 <label>Email</label>
                 <input type="email" name="email" placeholder="e.g., john.doe@club.example" required>
-            </div>
-
-            <div class="form-group">
-                <label>Role (For Testing RBAC)</label>
-                <select name="role_id">
-                    <option value="1">Admin</option>
-                    <option value="2">Staff</option>
-                    <option value="3">Player</option>
-                </select>
             </div>
 
             <div class="form-group">

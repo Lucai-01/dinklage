@@ -74,6 +74,49 @@ body {
     background-color: #194d31;
 }
 
+.btn-outline {
+    background-color: #ffffff;
+    color: #113622;
+    border: 1px solid #113622;
+    padding: 6px 14px;
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-outline:hover {
+    background-color: #113622;
+    color: #ffffff;
+}
+
+.btn-danger {
+    background-color: #b91c1c;
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-danger:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.btn-ghost {
+    background-color: #ffffff;
+    color: #374151;
+    border: 1px solid #9ca3af;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
 /* Page Layout & Cards */
 .container {
     max-width: 1100px;
@@ -85,6 +128,13 @@ h1.page-title {
     font-size: 28px;
     font-weight: 700;
     margin-bottom: 24px;
+    color: #113622;
+}
+
+h2.section-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 32px 0 16px;
     color: #113622;
 }
 
@@ -140,6 +190,15 @@ h1.page-title {
     font-size: 14px;
 }
 
+.alert-link {
+    display: inline-block;
+    margin-bottom: 18px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #113622;
+    text-decoration: none;
+}
+
 .lockout-card {
     border: 1px solid #b91c1c;
     border-radius: 14px;
@@ -165,11 +224,12 @@ h1.page-title {
     margin: 18px 0;
 }
 
-/* Audit Log Table & Badges */
+/* Audit Log & Bookings Tables */
 .filter-pills {
     display: flex;
     gap: 10px;
     margin-bottom: 20px;
+    flex-wrap: wrap;
 }
 
 .pill {
@@ -202,8 +262,13 @@ th {
 }
 
 td {
-    padding: 14px 0;
+    padding: 14px 8px 14px 0;
     font-size: 14px;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.table-card {
+    overflow-x: auto;
 }
 
 .badge-success {

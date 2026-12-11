@@ -1,5 +1,5 @@
 <?php
-include 'db.php';
+include 'booking_lib.php';
 
 // RBAC Check: Only Admin can access this page!
 if (!isset($_SESSION['role']) || $_SESSION['role'] != 'Admin') {
@@ -26,7 +26,7 @@ $logs = $stmt->get_result();
 <head>
     <meta charset="UTF-8">
     <title>Dinklage - Audit Log</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="<?= css() ?>">
 </head>
 
 <body>

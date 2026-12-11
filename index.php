@@ -125,7 +125,7 @@ function courtParts($name) { return array_pad(explode(' - ', $name, 2), 2, ''); 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Dinklage - Book a Court</title>
-    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="<?= css() ?>">
 </head>
 <body>
 <?php navbar('book'); ?>

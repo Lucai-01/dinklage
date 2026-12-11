@@ -27,6 +27,24 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         } else {
             saveAuditLog($conn, $email, "Denied cancel of reservation #$id", "Delete", "FAILED");
         }
+    } elseif ($action == 'verify' && $staff) {
+        $code = is_string($_POST['code'] ?? null) ? strtoupper(trim($_POST['code'])) : '';
+        $bid  = intval($code); // the number before the dash
+
+        $f = $conn->prepare("SELECT r.*, c.court_name, u.full_name FROM reservations r
+                             JOIN courts c ON c.id = r.court_id JOIN users u ON u.id = r.user_id
+                             WHERE r.id = ? AND r.status = 'Confirmed'");
+        $f->bind_param("i", $bid);
+        $f->execute();
+        $b = $f->get_result()->fetch_assoc();
+
+        if ($b && hash_equals(bookingCode($b), $code)) {
+            saveAuditLog($conn, $email, "Verified booking #$bid", "Security", "SUCCESS");
+            $msg = ['success', "Valid: {$b['full_name']}, {$b['court_name']}, " . date('D, M j', strtotime($b['booking_date'])) . ", " . rangeLabel(intval($b['time_slot']))];
+        } else {
+            saveAuditLog($conn, $email, "Invalid booking code entered", "Security", "FAILED");
+            $msg = ['error', 'Invalid or cancelled booking code.'];
+        }
     } elseif ($action == 'court') {
         if ($staff) {
             $u = $conn->prepare("UPDATE courts SET status = IF(status = 'Available', 'Maintenance', 'Available') WHERE id = ?");
@@ -64,7 +82,7 @@ unset($_SESSION['flash']);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Dinklage - My Bookings</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="<?= css() ?>">
 </head>
 <body>
 <?php navbar('mine'); ?>
@@ -72,6 +90,14 @@ unset($_SESSION['flash']);
 <div class="container">
     <h1 class="page-title"><?= $staff ? 'All bookings' : 'My bookings' ?></h1>
     <?php if ($flash): ?><div class="alert-<?= $flash[0] == 'success' ? 'success' : 'error' ?>"><?= e($flash[1]) ?></div><?php endif; ?>
+
+    <?php if ($staff): ?>
+        <form method="POST" style="margin-bottom:16px">
+            <input type="hidden" name="action" value="verify">
+            <input type="text" name="code" placeholder="e.g. 12-A1B2C3D4" required>
+            <button class="btn-outline">Verify code</button>
+        </form>
+    <?php endif; ?>
 
     <div class="card table-card">
         <table class="bookings">
@@ -86,7 +112,10 @@ unset($_SESSION['flash']);
                     <td><?= e($r['full_name']) ?></td>
                     <td><?= e(decryptField($r['contact_encrypted'])) ?></td>
                     <td><?= $r['notes_encrypted'] ? e(decryptField($r['notes_encrypted'])) : '' ?></td>
-                    <td><span class="badge-<?= $r['status'] == 'Confirmed' ? 'success' : 'failed' ?>"><?= e(strtoupper($r['status'])) ?></span></td>
+                    <td>
+                        <span class="badge-<?= $r['status'] == 'Confirmed' ? 'success' : 'failed' ?>"><?= e(strtoupper($r['status'])) ?></span>
+                        <?php if ($r['status'] == 'Confirmed'): ?><br><small>Code: <?= e(bookingCode($r)) ?></small><?php endif; ?>
+                    </td>
                     <td>
                         <?php if ($r['status'] == 'Confirmed' && !slotStarted($r['booking_date'], $h)): ?>
                             <form method="POST" onsubmit="return confirm('Cancel this reservation?')">

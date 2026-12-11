@@ -12,6 +12,11 @@ if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
 
+// Cache-busting: URL changes whenever style.css changes
+function css() {
+    return 'style.css?v=' . filemtime(__DIR__ . '/style.css');
+}
+
 // Function to record every login, add, edit, or delete in audit_logs
 function saveAuditLog($conn, $email, $action, $category, $result)
 {
