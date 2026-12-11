@@ -1,5 +1,5 @@
 <?php
-include 'db.php';
+include 'booking_lib.php';
 
 // RBAC Check: Only Admin can access this page!
 if (!isset($_SESSION['role']) || $_SESSION['role'] != 'Admin') {
@@ -25,19 +25,11 @@ $logs = $stmt->get_result();
 <head>
     <meta charset="UTF-8">
     <title>Dinklage - Audit Log</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="<?= css() ?>">
 </head>
 <body>
 
-<nav class="navbar">
-    <a href="index.php" class="brand">Dinklage</a>
-    <div class="nav-links">
-        <a href="index.php">Book a court</a>
-        <a href="audit_log.php" class="active">Audit log</a>
-        <a href="#" onclick="alert('Backups module Soon!')">Backups</a>
-        <a href="logout.php" class="btn-lime">Admin <?= htmlspecialchars($_SESSION['full_name']) ?> (Logout)</a>
-    </div>
-</nav>
+<?php navbar('audit'); ?>
 
 <div class="container">
     <h1 class="page-title">Audit Log</h1>
